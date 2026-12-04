@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-04T16:40:57.290984Z",
+  "_captured_run_id": "r_179783479bce43ebbe3361771c29f78b",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.OBESE has 99 observations and 6 variables.",
+    "NOTE: There were 99 observations read from the data set WORK.OBESE.",
+    "NOTE: The data set WORK.OBESE_S has 99 observations and 6 variables.",
+    "NOTE: Algorithm converged."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

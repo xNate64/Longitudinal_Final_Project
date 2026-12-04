@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_obesity_freq_genmod",
+  "source_file": "Longitudinal Data Analysis Final Project.sas",
+  "source_blob_sha": "4b027dde6c6c785a4d76520f36648af5117d9ed6",
+  "source_commit": "35c077d8fac9a3c156960ca9945574578d502f39",
+  "notes": "Lines of the original script unchanged; the infile read of obesity.txt replaced by an inline datalines block of 99 rows (33 children) sampled from obesity.txt."
+}

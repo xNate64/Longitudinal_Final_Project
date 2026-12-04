@@ -1,0 +1,53 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Nathaniel Simone
+4             STA5197 Final Project */
+5
+6          /* Input the data to SAS from a .txt file. Ignore the first line. */
+7          /* bundle: 99 rows (33 children) sampled from obesity.txt, inlined as datalines */
+8          data obese;
+9          	input ID Sex Baseline_Age Current_Age Occasion Obesity;
+10         	datalines;
+110        ;
+111        run;
+NOTE: DATA WORK.OBESE
+
+NOTE: Processing inline DATALINES (99 lines)
+
+NOTE: The data set WORK.OBESE has 99 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+112
+113        /* Use Monte Carlo Method to generate data from nlmixed model */
+114        /* Use this model to estimate odds ratio */
+115        data generate;
+116        	set obese;
+117        	call streaminit(1234);
+118        		U_ij = rand("normal", 0, sqrt(12.4242));
+119        		B_01 = -4.1446;
+120        		B_02 = -3.9200;
+121        		B_03 = -3.7166;
+122        		B_11 = 0.2492;
+123        		B_12 = 0.4295;
+124        		B_13 = 0.3036;
+125        		B2 = 0.07121;
+126
+127        		if (sex=1 and occasion=2) then odds_1 = exp(B_02 + B_12 + B2*8 + U_ij);
+128        		if (sex=0 and occasion=2)then odds_0 = exp(B_02 + B2*8 + U_ij);
+129        run;
+NOTE: DATA WORK.GENERATE
+
+
+NOTE: There were 99 observations read from the data set WORK.OBESE.
+NOTE: The data set WORK.GENERATE has 99 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+130
+131        proc means data=generate mean;
+132        	var odds_1 odds_0;
+133        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.

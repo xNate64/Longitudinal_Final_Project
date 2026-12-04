@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-04T16:41:15.769103Z",
+  "_captured_run_id": "r_e478da1ca6b040ddbd69df639374f2b4",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.OBESE has 99 observations and 6 variables.",
+    "NOTE: GCONV convergence criterion satisfied.",
+    "NOTE: PROC NLMIXED completed."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

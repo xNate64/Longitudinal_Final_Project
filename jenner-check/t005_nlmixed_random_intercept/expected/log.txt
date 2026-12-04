@@ -1,0 +1,42 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Nathaniel Simone
+4             STA5197 Final Project */
+5
+6          /* Input the data to SAS from a .txt file. Ignore the first line. */
+7          /* bundle: 99 rows (33 children) sampled from obesity.txt, inlined as datalines */
+8          data obese;
+9          	input ID Sex Baseline_Age Current_Age Occasion Obesity;
+10         	datalines;
+110        ;
+111        run;
+NOTE: DATA WORK.OBESE
+
+NOTE: Processing inline DATALINES (99 lines)
+
+NOTE: The data set WORK.OBESE has 99 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+112
+113        /* Add a random intercept into a model to account for within subject variablility */
+114        proc nlmixed data=obese method=gauss qpoints=10;
+115        	dummy1=0;
+116        	dummy2=0;
+117        	dummy3=0;
+118
+119        	if occasion = 1 then dummy1 = 1;
+120        	if occasion = 2 then dummy2 = 1;
+121        	if occasion = 3 then dummy3 = 1;
+122
+123        	parms b01=0 b02=0 b03=0 b11=0 b12=0 b13=0 b2=0 sb2=1;
+124        	eta = b01*dummy1+b02*dummy2+b03*dummy3+b11*sex*dummy1+b12*sex*dummy2+b13*sex*dummy3+b2*baseline_age+bi;
+125        	m=exp(eta)/(1+exp(eta));
+126        	random bi ~ normal(0,sb2) subject=ID;
+127        	model obesity ~ binary(m);
+128        run;
+NOTE: PROC NLMIXED data=WORK.OBESE
+
+NOTE: GCONV convergence criterion satisfied.
+NOTE: PROC NLMIXED completed.
