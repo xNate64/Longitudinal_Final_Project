@@ -1,0 +1,91 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Nathaniel Simone
+4             STA5197 Final Project */
+5
+6          /* Input the data to SAS from a .txt file. Ignore the first line. */
+7          /* bundle: 99 rows (33 children) sampled from obesity.txt, inlined as datalines */
+8          data obese;
+9          	input ID Sex Baseline_Age Current_Age Occasion Obesity;
+10         	datalines;
+110        ;
+111        run;
+NOTE: DATA WORK.OBESE
+
+NOTE: Processing inline DATALINES (99 lines)
+
+NOTE: The data set WORK.OBESE has 99 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+112
+113        /* Fit a Saturated Model with only sex and occastion in the model */
+114        proc genmod data=obese;
+115        	class ID Sex (ref='0') Occasion (ref='1');
+116        	model obesity = Sex | Occasion / link=logit;
+117        	repeated subject=ID / type=ind covb corrw;
+118        	output out=resids resraw=residuals predicted=pred;
+119        run;
+NOTE: PROC GENMOD data=WORK.OBESE
+
+NOTE: Algorithm converged.
+NOTE: OUTPUT dataset 'WORK.RESIDS' created with 99 observations.
+120
+121        /* Plot a variogram of the residuals to determine the proper working correlation matrix structure */
+122
+123        proc variogram data=resids outpair=pairs;
+124        	coordinates x=current_age y=id;
+125        	compute robust novariogram;
+126        	var residuals;
+127        run;
+NOTE: PROC VARIOGRAM data=WORK.RESIDS
+
+NOTE: ODS plot written: ./ods_output/variogram_observationsplot.svg
+NOTE: ODS plot written: ./ods_output/variogram_pairdistplot.svg
+NOTE: PROC VARIOGRAM completed.
+128
+129        data pairs2;
+130        	set pairs;
+131        	if y1 = y2;
+132        	v = ((v1-v2)**2)/2;
+133        run;
+NOTE: DATA WORK.PAIRS2
+
+
+NOTE: There were 100 observations read from the data set WORK.PAIRS.
+NOTE: The data set WORK.PAIRS2 has 43 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+134
+135        data pairs3;
+136        	set pairs;
+137        	if y1<y2;
+138        	v = ((v1-v2)**2)/2;
+139        run;
+NOTE: DATA WORK.PAIRS3
+
+
+NOTE: There were 100 observations read from the data set WORK.PAIRS.
+NOTE: The data set WORK.PAIRS3 has 57 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+140
+141        proc means data=pairs3 mean;
+142        	var v;
+143        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+144        *0.1682172;
+145
+146        ods graphics / ANTIALIASMAX=12200 LOESSMAXOBS=15000;
+NOTE: ODS Graphics is ON (format=SVG).
+147        proc sgplot data=pairs2;
+148        	loess y=v x=distance;
+149        	refline 0.1682172 / axis=y;
+150        run;
+NOTE: PROC SGPLOT data=WORK.PAIRS2
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg

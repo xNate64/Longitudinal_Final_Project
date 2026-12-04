@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-04T16:41:11.792334Z",
+  "_captured_run_id": "r_eff62b262de449cd94a94ba6b4070e7b",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.OBESE has 99 observations and 6 variables.",
+    "NOTE: Algorithm converged.",
+    "NOTE: OUTPUT dataset 'WORK.RESIDS' created with 99 observations.",
+    "NOTE: ODS plot written: ./ods_output/variogram_observationsplot.svg"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

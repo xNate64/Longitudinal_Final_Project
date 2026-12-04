@@ -1,0 +1,10 @@
+                                                   The Jenner System                16:41 Friday, December 4, 2026     1
+
+                                                  The MEANS Procedure
+
+                                                Variable            Mean
+                                                ------------------------
+                                                odds_1        31.2205959
+                                                odds_0         0.1179361
+                                                ------------------------
+
